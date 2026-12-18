@@ -2,9 +2,12 @@
 
 [RentReboot](https://rentreboot.com) connects AI assistants to public NYC renter guides and neighborhood asking-rent data. With the renter's scoped OAuth consent, assistants can also read their apartment alerts, manage their saved search, save or track alerted apartments, and view Housing Lottery application statuses.
 
-**Hosted MCP endpoint:** `https://rentreboot.com/api/mcp`  
+**Hosted MCP endpoints:**
+- `https://rentreboot.com/api/mcp` — public tools without an account; OAuth 2.1 with PKCE for personal tools
+- `https://rentreboot.com/api/mcp/account` — sign-in endpoint for Claude Code, Codex, Cursor, and VS Code that prompts browser sign-in immediately
+
 **Transport:** Streamable HTTP  
-**Authentication:** No account for public tools. OAuth 2.1 with PKCE for personal tools.
+**Agent setup guide:** [rentreboot.com/setup.md](https://rentreboot.com/setup.md) ([installable agent skill](https://rentreboot.com/.well-known/agent-skills/index.json))
 
 This is the public setup and discovery repository for RentReboot's hosted MCP service. It contains installation metadata and documentation, not the production server implementation. Nothing needs to be deployed or installed from this repository.
 
@@ -22,7 +25,7 @@ Add the remote server URL in an MCP client that supports Streamable HTTP:
 }
 ```
 
-Clients use different configuration formats; use your client's remote-server setup if it does not accept this JSON. For personal features, choose its OAuth connection flow and sign in on `rentreboot.com`. New renters can create a free account through the same verified-email flow. Never paste an email code, private account link or token into a chat or configuration example.
+Clients use different configuration formats; use your client's remote-server setup if it does not accept this JSON. For Claude Code, Codex, Cursor, and VS Code when you want immediate account sign-in, connect to `https://rentreboot.com/api/mcp/account` (for example: `claude mcp add --transport http rentreboot https://rentreboot.com/api/mcp/account`). New renters can create a free account through the same verified-email flow on `rentreboot.com` (see [setup.md](https://rentreboot.com/setup.md)). Never paste an email code, private account link or token into a chat or configuration example.
 
 ## Public tools
 
@@ -74,6 +77,7 @@ curl https://rentreboot.com/api/mcp \
 ## Documentation and useful links
 
 - [RentReboot apartment alerts](https://rentreboot.com)
+- [Agent setup guide (signup & alerts)](https://rentreboot.com/setup.md) and [installable agent skill](https://rentreboot.com/.well-known/agent-skills/index.json)
 - [Authentication, scopes and limits](https://rentreboot.com/auth.md)
 - [Live MCP server card](https://rentreboot.com/.well-known/mcp/server-card.json)
 - [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imiraoui%2Frentreboot/versions/latest), published as `io.github.imiraoui/rentreboot`
@@ -83,7 +87,7 @@ curl https://rentreboot.com/api/mcp \
 - [Privacy](https://rentreboot.com/privacy) and [terms](https://rentreboot.com/terms)
 - Support: support@rentreboot.com
 
-Tool descriptions above were checked against the public service on October 21, 2026. The live service and its authentication documentation are authoritative for current availability.
+Tool descriptions and endpoints above were checked against the public service on December 18, 2026. The live service and its authentication documentation are authoritative for current availability.
 
 ## Cursor plugin
 
