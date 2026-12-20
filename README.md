@@ -1,4 +1,6 @@
 # RentReboot MCP: apartment alerts, renter guides and NYC rent data
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-imiraoui-rentreboot-mcp-e85c55e2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-imiraoui-rentreboot-mcp-e85c55e2)
+
 
 [RentReboot](https://rentreboot.com) connects AI assistants to public NYC renter guides and neighborhood asking-rent data. With the renter's scoped OAuth consent, assistants can also read their apartment alerts, manage their saved search, save or track alerted apartments, and view Housing Lottery application statuses.
 
